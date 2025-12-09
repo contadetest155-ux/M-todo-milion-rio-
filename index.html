@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Milionário - Transforme Sua Vida Financeira</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-black: #121212;
+            --secondary-black: #1a1a1a;
+            --primary-gold: #FFD700;
+            --secondary-gold: #FDB913;
+            --accent-gold: #FFA500;
+            --light-gold: #FFF9E6;
+            --text-light: #f8f8f8;
+            --text-gray: #cccccc;
+            --shadow: rgba(255, 215, 0, 0.2);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0 80px;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--primary-black), var(--secondary-black));
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--primary-gold);
+            text-shadow: 0 2px 10px var(--shadow);
+        }
+        
+        .hero h1 span {
+            color: var(--text-light);
+            text-decoration: underline;
+            text-decoration-color: var(--accent-gold);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-gray);
+        }
+        
+        /* CTA Button */
+        .cta-container {
+            margin: 40px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold));
+            color: var(--primary-black);
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 215, 0, 0.6);
+            background: linear-gradient(135deg, var(--secondary-gold), var(--primary-gold));
+        }
+        
+        .cta-button:active {
+            transform: translateY(-2px);
+        }
+        
+        .cta-button.pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 215, 0, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+        
+        .whatsapp-icon {
+            margin-right: 10px;
+        }
+        
+        /* Benefits Section */
+        .benefits {
+            padding: 60px 0;
+            background-color: var(--secondary-black);
+        }
+        
+        .benefits h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--primary-gold);
+        }
+        
+        .benefits-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-item {
+            background-color: rgba(255, 215, 0, 0.05);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .benefit-item p {
+            color: var(--text-gray);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--primary-gold);
+        }
+        
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--secondary-black);
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            border-left: 5px solid var(--primary-gold);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-black);
+        }
+        
+        .author-info h4 {
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: var(--primary-gold);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a0a0a;
+            padding: 40px 0 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-disclaimer {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* AB Test Styles */
+        .ab-test-notice {
+            text-align: center;
+            padding: 10px;
+            background-color: rgba(255, 215, 0, 0.1);
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--primary-gold);
+            border-radius: 5px;
+        }
+        
+        /* Alternative CTA Color */
+        .cta-button.alternative {
+            background: linear-gradient(135deg, #FF416C, #FF4B2B);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.4);
+        }
+        
+        .cta-button.alternative:hover {
+            background: linear-gradient(135deg, #FF4B2B, #FF416C);
+            box-shadow: 0 12px 30px rgba(255, 65, 108, 0.6);
+        }
+        
+        .cta-button.alternative.pulse {
+            animation: pulse-alt 2s infinite;
+        }
+        
+        @keyframes pulse-alt {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 65, 108, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 65, 108, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 65, 108, 0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .cta-button {
+                font-size: 1.5rem;
+                padding: 18px 30px;
+            }
+            
+            .benefits-container, .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-button {
+                font-size: 1.3rem;
+                padding: 15px 25px;
+                width: 100%;
+            }
+            
+            .benefit-item, .testimonial-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gem"></i>
+                <span>Método Milionário</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>DESPERTE SEU <span>POTENCIAL FINANCEIRO</span> E ATINJA A LIBERDADE EM 2024</h1>
+            <p>Junte-se a mais de 5.000 pessoas que já transformaram suas vidas com o método testado e aprovado por especialistas do mercado financeiro. Não espere pelo momento perfeito, crie-o agora!</p>
+            
+            <div class="cta-container">
+                <!-- CTA Button - Default Gold Version -->
+                <button id="cta-button" class="cta-button pulse" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp whatsapp-icon"></i> MÉTODO MILIONÁRIO
+                </button>
+                
+                <!-- A/B Test Notice -->
+                <div class="ab-test-notice">
+                    <i class="fas fa-flask"></i> Teste A/B em andamento: 50% dos visitantes veem este botão dourado, 50% veem vermelho.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2>O QUE VOCÊ VAI CONQUISTAR</h2>
+            <div class="benefits-container">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Estratégias Comprovadas</h3>
+                    <p>Métodos testados que geram resultados reais, com potencial de multiplicar seus investimentos de forma inteligente e segura.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Liberdade de Tempo</h3>
+                    <p>Descubra como ganhar dinheiro mesmo enquanto dorme, criando fontes de renda passiva que trabalham por você 24/7.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Comunidade Exclusiva</h3>
+                    <p>Acesso a uma rede de pessoas com mentalidade vencedora, onde você troca experiências e faz conexões valiosas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>QUEM JÁ TRANSFORMOU SUA VIDA</h2>
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Em apenas 6 meses aplicando o Método Milionário, consegui multiplicar meu patrimônio por 5. Saí do zero e hoje tenho uma renda passiva que me permite viver onde quiser."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CR</div>
+                        <div class="author-info">
+                            <h4>Carlos Rodrigues</h4>
+                            <p>Ex-funcionário público, hoje investidor</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Sempre pensei que para ficar rico era necessário trabalhar 80 horas por semana. O método me mostrou o caminho da inteligência financeira. Hoje trabalho menos e ganho mais."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AM</div>
+                        <div class="author-info">
+                            <h4>Amanda Mendes</h4>
+                            <p>Empreendedora digital</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Depois de anos tentando, finalmente encontrei um método que funciona na prática. A comunidade é incrível e a mentoria fez toda diferença. Recomendo para quem está sério sobre mudar de vida."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Roberto Silva</h4>
+                            <p>Consultor financeiro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="hero" style="padding: 60px 0;">
+        <div class="container">
+            <h2 style="margin-bottom: 30px;">SUA JORNADA COMEÇA AGORA</h2>
+            <p style="margin-bottom: 40px;">Não deixe para amanhã o que pode transformar sua vida hoje. Clique no botão abaixo e dê o primeiro passo rumo à liberdade financeira.</p>
+            
+            <div class="cta-container">
+                <button id="cta-button-bottom" class="cta-button pulse" onclick="openWhatsApp()">
+                    <i class="fab fa-whatsapp whatsapp-icon"></i> QUERO SER MILIONÁRIO
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">Método Milionário</div>
+            <p class="footer-disclaimer">Este site não é afiliado ao Facebook ou a qualquer entidade do Facebook. Depois que você sair do Facebook, a responsabilidade não é deles e sim do nosso site. Fazemos todos os esforços para indicar claramente e mostrar todas as provas do produto e usamos resultados reais. Nós não vendemos o seu e-mail ou qualquer informação para terceiros. Jamais fazemos spam.</p>
+            <p class="copyright">© 2024 Método Milionário. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // A/B Test for CTA Button Color
+        document.addEventListener('DOMContentLoaded', function() {
+            // Randomly assign color version (50% chance for alternative)
+            const isAlternative = Math.random() > 0.5;
+            const ctaButton = document.getElementById('cta-button');
+            const ctaButtonBottom = document.getElementById('cta-button-bottom');
+            
+            if (isAlternative) {
+                ctaButton.classList.add('alternative');
+                ctaButtonBottom.classList.add('alternative');
+                
+                // Update A/B test notice
+                const noticeElement = document.querySelector('.ab-test-notice');
+                if (noticeElement) {
+                    noticeElement.innerHTML = '<i class="fas fa-flask"></i> Teste A/B em andamento: Você está vendo a versão VERMELHA do botão. 50% dos visitantes veem dourado.';
+                }
+            }
+            
+            // Add click tracking for analytics
+            ctaButton.addEventListener('click', function() {
+                trackCTAEvent(isAlternative ? 'alternative' : 'original');
+            });
+            
+            ctaButtonBottom.addEventListener('click', function() {
+                trackCTAEvent(isAlternative ? 'alternative' : 'original');
+            });
+        });
+        
+        // Function to open WhatsApp link
+        function openWhatsApp() {
+            const url = 'https://chat.whatsapp.com/DWiWFfugPSFJU0thusTLeQ?mode=hqrt1';
+            window.open(url, '_blank');
+            
+            // Track conversion
+            trackConversion();
+        }
+        
+        // Mock analytics functions
+        function trackCTAEvent(version) {
+            console.log(`CTA clicked - Version: ${version}`);
+            // In a real implementation, you would send this to Google Analytics or similar
+        }
+        
+        function trackConversion() {
+            console.log('Conversion tracked: User clicked on CTA button');
+            // In a real implementation, you would send this to Google Analytics or similar
+        }
+        
+        // Add subtle animation to CTA buttons on hover
+        const ctaButtons = document.querySelectorAll('.cta-button');
+        ctaButtons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
